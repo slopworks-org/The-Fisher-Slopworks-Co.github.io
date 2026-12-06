@@ -8,9 +8,9 @@ set -euo pipefail
 echo "Checking scripts..."
 bash -n scripts/check.sh
 
-echo "Checking AGENTS.md symlink..."
-if [[ ! -L AGENTS.md || "$(readlink AGENTS.md)" != "CLAUDE.md" ]]; then
-  echo "AGENTS.md must be a symlink to CLAUDE.md" >&2
+echo "Checking AGENTS.md..."
+if [[ ! -f AGENTS.md || -L AGENTS.md || -e CLAUDE.md ]]; then
+  echo "AGENTS.md must be a regular file and CLAUDE.md must not exist" >&2
   exit 1
 fi
 
@@ -43,7 +43,7 @@ if not index_text.lstrip().startswith("<!DOCTYPE html>"):
 if '<html lang="en">' not in index_text:
     raise SystemExit('index.html must declare <html lang="en">')
 
-for ref in re.findall(r'(?:href|src)="(assets/[^"]+)"', index_text):
+for ref in re.findall(r'(?:href|src|content)="(?:https://slopworks\.org/)?(assets/[^"]+)"', index_text):
     if not pathlib.Path(ref).is_file():
         raise SystemExit(f"Missing local asset referenced in index.html: {ref}")
 
@@ -57,12 +57,34 @@ for filt, num in chips:
     if int(num) != expected:
         raise SystemExit(f"Filter chip '{filt}' shows {num}, expected {expected}")
 
-llms_text = pathlib.Path("llms.txt").read_text(encoding="utf-8").lower()
-names = re.findall(r'<h3 class="card__name">([^<]+)</h3>', index_text)
-for raw_name in names:
-    normalized = " ".join(html.unescape(raw_name).split()).lower()
-    if normalized not in llms_text:
-        raise SystemExit(f"Project '{normalized}' from index.html missing from llms.txt")
+llms_raw = pathlib.Path("llms.txt").read_text(encoding="utf-8")
+tools_match = re.search(r"^## Tools\s*\n(.*?)(?:^## |\Z)", llms_raw, re.MULTILINE | re.DOTALL)
+if not tools_match:
+    raise SystemExit("Missing '## Tools' section in llms.txt")
+llms_names = [
+    " ".join(name.split()).lower()
+    for name in re.findall(r"^- \[([^\]]+)\]\(", tools_match.group(1), re.MULTILINE)
+]
+raw_names = re.findall(r'<h3 class="card__name">([^<]+)</h3>', index_text)
+index_names = [" ".join(html.unescape(n).split()).lower() for n in raw_names]
+missing_in_llms = sorted(set(index_names) - set(llms_names))
+extra_in_llms = sorted(set(llms_names) - set(index_names))
+if missing_in_llms:
+    raise SystemExit(f"Projects in index.html missing from llms.txt: {', '.join(missing_in_llms)}")
+if extra_in_llms:
+    raise SystemExit(f"Projects in llms.txt missing from index.html: {', '.join(extra_in_llms)}")
+if len(index_names) != len(set(index_names)) or len(llms_names) != len(set(llms_names)):
+    raise SystemExit("Duplicate project entries in index.html or llms.txt")
+
+spdx_exts = {".html", ".css", ".js", ".sh", ".yml", ".yaml", ".svg", ".xml", ".py", ".ts"}
+spdx_names = {"justfile", "robots.txt", "CODEOWNERS"}
+for p in sorted(pathlib.Path(".").rglob("*")):
+    if not p.is_file() or ".git" in p.parts:
+        continue
+    if p.suffix in spdx_exts or p.name in spdx_names:
+        head = p.read_text(encoding="utf-8")[:500]
+        if "SPDX-FileCopyrightText:" not in head or "SPDX-License-Identifier:" not in head:
+            raise SystemExit(f"Missing inline SPDX header in {p}")
 PY
 
 echo "Running REUSE lint..."
