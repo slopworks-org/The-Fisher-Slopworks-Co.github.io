@@ -14,6 +14,10 @@ og:
     rsvg-convert -w 1200 -h 630 -b '#071522' assets/og.svg \
       | magick - -strip -define png:color-type=2 assets/og.png
 
-# the licence check CI runs on every push
+# run the REUSE license check
 lint:
-    reuse lint
+    @if command -v reuse >/dev/null 2>&1; then reuse lint; elif command -v uvx >/dev/null 2>&1; then uvx --with charset-normalizer reuse lint; else pipx run --spec 'reuse[charset-normalizer]' reuse lint; fi
+
+# run the repo's full check gate
+check:
+    bash scripts/check.sh

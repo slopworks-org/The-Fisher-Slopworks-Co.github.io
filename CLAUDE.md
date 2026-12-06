@@ -10,7 +10,8 @@ See `README.md` for what it is; this file covers how to work on it.
 ```bash
 just serve      # preview on http://localhost:8000 (python3 -m http.server)
 just og         # redraw assets/og.png from assets/og.svg (rsvg-convert + ImageMagick)
-just lint       # reuse lint: the repo's whole check gate, needs `reuse` (or `uvx reuse lint`)
+just lint       # run REUSE license lint (via reuse, uvx, or pipx)
+just check      # run the repo's full check gate (scripts/check.sh, also run by CI)
 ```
 
 ### Layout
@@ -23,6 +24,8 @@ just lint       # reuse lint: the repo's whole check gate, needs `reuse` (or `uv
 - `llms.txt`, `robots.txt`, `sitemap.xml`: files for crawlers and agents.
   `llms.txt` repeats the catalog in Markdown.
 - `CNAME` (the custom domain) and `.nojekyll`.
+- `scripts/check.sh`: validates `AGENTS.md`, YAML/JSON, XML/HTML/catalog consistency, and REUSE compliance.
+- `.github/workflows/ci.yml`: runs `scripts/check.sh` on PRs and pushes to `main`.
 - `.github/workflows/deploy.yml` uploads the repository root as the Pages
   artifact on every push to main. Everything at the root except dotfiles,
   `.git` and `.github` is published.
@@ -36,17 +39,16 @@ just lint       # reuse lint: the repo's whole check gate, needs `reuse` (or `uv
   `index.html` also changes the filter counts there and its line in
   `llms.txt`.
 - After editing `assets/og.svg`, run `just og` and commit both files.
+- **PR scopes** (in `.github/workflows/pr-title.yml`): `page` (`index.html`),
+  `assets` (`assets/`), `catalog` (the project catalog in `index.html` and
+  `llms.txt`), `seo` (`llms.txt`, `robots.txt`, `sitemap.xml`, meta tags),
+  `deps`, `github`.
 
 ### Definition of done
 
-- **Issues and pull requests are written in English** — title and body, whatever language the task was discussed in.
-- **Never commit to main.** Every task starts on a fresh branch off `origin/main`, named `<type>/<short-task>` — `fix/`, `feat/`, `refactor/`, `chore/`.
-- **One task = one branch = one PR.** Past ~300 changed lines, split it into several PRs. `.github/workflows/pr-size.yml` labels every PR `size:XS`…`size:XXL`; **`size:XL` or `size:XXL` means split the PR**, not "explain why it is large".
-- **PR title is the squash commit subject:** conventional commit with a scope, enforced by `.github/workflows/pr-title.yml`.
-  - Type: `feat` `fix` `refactor` `chore` `docs` `test` `ci` `perf` `revert`.
-  - Scope (required): a part of the site — `page` (`index.html`), `assets` (`assets/`), `catalog` (the project catalog in `index.html` and `llms.txt`), `seo` (`llms.txt`, `robots.txt`, `sitemap.xml`, meta tags) — or `deps` `github`. A new area means adding it to the `scopes:` list in that workflow.
-  - Subject: lowercase start, imperative, no trailing period.
-  - The body describes this PR alone, following the PR template.
-- **No AI attribution.** No `Assisted-by:` / `Co-Authored-By: <LLM>` trailers, no agent as commit author or committer, and no "Generated with/by …" lines or agent-platform links in PR bodies. The PR body becomes the squash commit body, so the PR title workflow checks the title, the body and every commit of the PR.
-- **Before opening:** `just lint` green and the page checked with `just serve`, then open the PR and report its URL.
-- **Never merge locally.** Merging happens on GitHub, squash only.
+- **Everything in the repo is written in English** — code, comments, docs, commit messages, issues and PRs (title and body), whatever language the task was discussed in. The only exception is localization: translations into other languages.
+- **Branching:** once the repo is on GitHub (`origin` remote exists), never commit to `main` or merge locally — start each task on a fresh branch off `origin/main` named `<type>/<short-task>` (`fix/`, `feat/`, `refactor/`, `chore/`) and squash-merge on GitHub. Before the repo is on GitHub, commit straight to `main`, one logical conventional commit at a time.
+- **One cohesive change = one branch = one PR.** Ship a complete feature in one PR rather than splitting by line count, but keep unrelated refactors or separate tasks in separate PRs.
+- **PR title is the squash commit subject:** conventional commit with a required scope, enforced by `.github/workflows/pr-title.yml` (`feat`, `fix`, `refactor`, `chore`, `docs`, `test`, `ci`, `perf`, `revert`; lowercase imperative subject, no trailing period). Add new module scopes to that workflow. The body follows the PR template and describes this PR alone.
+- **No AI attribution.** No `Assisted-by:` / `Co-Authored-By: <LLM>` trailers, no agent author/committer identities, and no "Generated with …" lines in PRs or commits.
+- **Before opening:** `just check` green, then open the PR and report its URL.
