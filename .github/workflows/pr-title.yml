@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   pr-title:
-    uses: The-Fisher-Slopworks-Co/.github/.github/workflows/pr-title.yml@main
+    uses: slopworks-org/.github/.github/workflows/pr-title.yml@main
     with:
       scopes: |
         page
