@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 The Fisher Slopworks Co
+# SPDX-FileCopyrightText: 2026 Slopworks
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -11,8 +11,13 @@ serve port="8000":
 
 # redraw assets/og.png from assets/og.svg
 og:
-    rsvg-convert -w 1200 -h 630 -b '#071522' assets/og.svg \
+    rsvg-convert -w 1200 -h 630 -b '#fffcf3' assets/og.svg \
       | magick - -strip -define png:color-type=2 assets/og.png
+
+# redraw assets/avatar.png from assets/avatar.svg
+avatar:
+    rsvg-convert -w 512 -h 512 -b '#b9a2ff' assets/avatar.svg \
+      | magick - -strip -define png:color-type=2 assets/avatar.png
 
 # run the REUSE license check
 lint:

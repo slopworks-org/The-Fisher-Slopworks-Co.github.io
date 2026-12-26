@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-FileCopyrightText: 2026 The Fisher Slopworks Co -->
+<!-- SPDX-FileCopyrightText: 2026 Slopworks -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="The Fisher Slopworks Co maker's mark">
-  <circle cx="50" cy="50" r="50" fill="#0b1b2d"/>
-  <circle cx="50" cy="50" r="49" fill="none" stroke="#1d3a52" stroke-width="1"/>
-  <g fill="none" stroke="#eaf1f3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <!-- body -->
-    <path d="M19,50 C31,31 55,29 71,48"/>
-    <path d="M19,50 C31,69 55,71 71,52"/>
-    <!-- tail -->
-    <path d="M71,48 L89,37 L81,50 L89,63 L71,52"/>
-    <!-- gill -->
-    <path d="M37,35.9 C33,44 33,56 37,64.1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="name">
+  <title id="name">Slopworks</title>
+  <rect width="512" height="512" rx="112" fill="#b9a2ff"/>
+  <g fill="#211833" transform="translate(-18 -12) scale(1.07)">
+    <path d="M153 190c34-77 176-89 210 9 23 64 1 124 59 141 48 14 35 58-19 57-43-1-61-18-85-7-16 7-21 26-67 32-46 6-84-5-95-26-12-22-81-1-90-33-9-33 42-38 57-70 14-30 10-58 30-103Z"/>
+    <path d="M97 299c-13 9-39-5-42-21-3-15 18-23 32-14 12 7 20 29 10 35Z"/>
+    <g transform="rotate(-9 272 215)" stroke="#211833" stroke-linejoin="round" stroke-width="18" fill="#ffdb39">
+      <path d="M128 210c-3-65 36-122 113-126 77-3 124 40 127 119"/>
+      <path d="M289 150q-5-56-31-75c-18-6-50 0-60 12q26 17 32 69" stroke-linecap="round"/>
+      <path d="M118 192q144 5 255-6 34-3 37 15c2 18-16 22-48 24q-114 9-243 7-23 0-22-21 1-19 21-19Z"/>
+    </g>
+    <g transform="translate(-6 10) rotate(10 282 292)">
+      <ellipse cx="243" cy="292" rx="39" ry="56" fill="#fffdf3"/>
+      <ellipse cx="331" cy="279" rx="36" ry="53" fill="#fffdf3"/>
+      <ellipse cx="258" cy="291" rx="17" ry="30"/>
+      <ellipse cx="345" cy="279" rx="16" ry="29"/>
+    </g>
   </g>
-  <!-- the catch: a small fish held within -->
-  <g fill="none" stroke="#eaf1f3" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4,4)">
-    <path d="M47,53 C51,48 58,48 62,52 C58,57 51,57 47,53 Z"/>
-    <path d="M62,52 L67,49 L65,52 L67,55 Z" fill="#eaf1f3"/>
-  </g>
-  <circle cx="30" cy="46.5" r="2.4" fill="#eaf1f3"/>
 </svg>

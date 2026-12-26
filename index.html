@@ -1,491 +1,158 @@
 <!DOCTYPE html>
 <!--
-  SPDX-FileCopyrightText: 2026 The Fisher Slopworks Co
+  SPDX-FileCopyrightText: 2026 Slopworks
   SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>The Fisher Slopworks Co · small, focused tools, built in the open</title>
-<meta name="description" content="A small free-software foundry. We make small, sharp tools and experiments: VPN control planes, AI agents, terminal toys, editor extensions. Everything is AGPL-3.0-or-later and REUSE-compliant." />
-<meta name="theme-color" content="#071522" />
-<link rel="canonical" href="https://slopworks.org/" />
-<!-- machine-readable pointers for agents/crawlers (mirrored as HTTP Link headers at the edge) -->
-<link rel="describedby" href="https://slopworks.org/llms.txt" />
-<link rel="author" href="https://github.com/The-Fisher-Slopworks-Co" />
-<link rel="license" href="https://slopworks.org/LICENSE" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slopworks</title>
+  <meta name="description" content="Open-source projects by Slopworks: overgit, vesper-agent, warren and foyer.">
+  <meta name="theme-color" content="#fffcf3">
+  <link rel="canonical" href="https://slopworks.org/">
+  <link rel="describedby" href="https://slopworks.org/llms.txt">
+  <link rel="author" href="https://github.com/slopworks-org">
+  <link rel="license" href="https://slopworks.org/LICENSE">
 
-<!-- Open Graph / social -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://slopworks.org/" />
-<meta property="og:site_name" content="The Fisher Slopworks Co" />
-<meta property="og:title" content="The Fisher Slopworks Co" />
-<meta property="og:description" content="A small free-software foundry that makes small, sharp tools and experiments, built in the open." />
-<meta property="og:image" content="https://slopworks.org/assets/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="A dark card reading &quot;Small, sharp tools. We let them swim.&quot;, with the Fisher Slopworks fish maker's mark beside it." />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="The Fisher Slopworks Co" />
-<meta name="twitter:description" content="Small, sharp tools and experiments, built in the open." />
-<meta name="twitter:image" content="https://slopworks.org/assets/og.png" />
-<meta name="twitter:image:alt" content="A dark card reading &quot;Small, sharp tools. We let them swim.&quot;, with the Fisher Slopworks fish maker's mark beside it." />
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://slopworks.org/">
+  <meta property="og:site_name" content="Slopworks">
+  <meta property="og:title" content="Slopworks">
+  <meta property="og:description" content="Open-source projects by Slopworks: overgit, vesper-agent, warren and foyer.">
+  <meta property="og:image" content="https://slopworks.org/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slopworks card with the Hard Hat mascot and four project blocks: overgit, vesper-agent, warren and foyer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slopworks">
+  <meta name="twitter:description" content="Open-source projects by Slopworks: overgit, vesper-agent, warren and foyer.">
+  <meta name="twitter:image" content="https://slopworks.org/assets/og.png">
+  <meta name="twitter:image:alt" content="Slopworks card with the Hard Hat mascot and four project blocks: overgit, vesper-agent, warren and foyer.">
 
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="assets/favicon.svg" />
-<link rel="mask-icon" href="assets/favicon.svg" color="#46e5c4" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<!-- Archivo is requested across its width axis: headings run slightly expanded
-     (112%), the way panel and signage lettering does. Mono carries every value. -->
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" /></noscript>
-
-<link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-
-<!-- reusable maker's mark (fish) -->
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <symbol id="fish" viewBox="0 0 100 100">
-    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M19,50 C31,31 55,29 71,48" />
-      <path d="M19,50 C31,69 55,71 71,52" />
-      <path d="M71,48 L89,37 L81,50 L89,63 L71,52" />
-      <path d="M37,35.9 C33,44 33,56 37,64.1" />
-      <g transform="translate(-4,4)">
-        <path d="M47,53 C51,48 58,48 62,52 C58,57 51,57 47,53 Z" stroke-width="1.9" />
-        <path d="M62,52 L67,49 L65,52 L67,55 Z" stroke-width="1.9" fill="currentColor" />
-      </g>
-    </g>
-    <circle cx="30" cy="46.5" r="2.4" fill="currentColor" stroke="none" />
-  </symbol>
-</svg>
-
-<a class="skip" href="#catalog">Skip to the catalog</a>
-
-<!-- ============ bar ============ -->
-<header class="bar">
-  <a class="bar__brand" href="#top" aria-label="The Fisher Slopworks Co, home">
-    <span class="bar__seal"><svg><use href="#fish" xlink:href="#fish" /></svg></span>
-    <span class="bar__word">Fisher Slopworks <i>Co.</i></span>
-  </a>
-  <nav class="bar__nav" aria-label="Primary">
-    <a href="#catalog">Catalog</a>
-    <a href="#toy">d10</a>
-    <a href="#standard">Standard</a>
-    <a class="bar__cta" href="https://github.com/The-Fisher-Slopworks-Co" target="_blank" rel="noopener">GitHub ↗</a>
-  </nav>
-</header>
-
-<main id="top">
-
-  <!-- ============ lede ============ -->
-  <section class="lede">
-    <p class="rule"><span>Est. 2026 / A free-software foundry</span></p>
-    <h1>We make small, sharp tools and let them <em>swim.</em></h1>
-    <p class="lede__body">
-      The Fisher Slopworks Co is a tiny workshop for small, sharp software, and
-      then we let it loose. VPN control planes, AI agents, terminal toys, the odd
-      editor plugin. Every line written by a machine, shipped in the open, free for
-      anyone to use or take apart.
-    </p>
-    <div class="actions">
-      <a class="btn btn--go" href="#catalog">Browse the catalog</a>
-      <a class="btn btn--flat" href="#toy">Roll the d10 →</a>
-    </div>
-
-    <dl class="readout">
-      <div>
-        <dt>Public repositories</dt>
-        <dd>17</dd>
-      </div>
-      <div>
-        <dt>Languages shipped</dt>
-        <dd>5</dd>
-      </div>
-      <div>
-        <dt>Software license</dt>
-        <dd>AGPL&#8209;3.0</dd>
-      </div>
-    </dl>
-  </section>
-
-  <!-- ============ ethos ============ -->
-  <section class="band" id="ethos">
-    <p class="rule"><span>01 / From the workshop</span></p>
-    <h2 class="title">A small bench, a sharp set of tools.</h2>
-
-    <div class="cols">
-      <article>
-        <span class="cols__no">i</span>
-        <h3>Small &amp; focused</h3>
-        <p>Each repo does one thing and tries to do it cleanly: a die that rolls,
-          a bot you can keep an eye on, a panel that wrangles a fleet of servers.
-          No platforms, and nothing that needs a sales call. Small enough to
-          hold in one hand.</p>
-      </article>
-      <article>
-        <span class="cols__no">ii</span>
-        <h3>Free &amp; in the open</h3>
-        <p>Every project is <b>AGPL-3.0-or-later</b> and
-          <a href="https://reuse.software/" target="_blank" rel="noopener">REUSE</a>-compliant.
-          There's a Code of Conduct, a security policy, and a CI job that fails the build
-          the moment a stray license slips in. Read it, fork it, check our work.</p>
-      </article>
-      <article>
-        <span class="cols__no">iii</span>
-        <h3>Machine-made</h3>
-        <p>Not a single line here was typed by a human. Every project is AI-generated,
-          and we put that right in the README. The name's a wink at the &ldquo;slop&rdquo;;
-          the discipline around it isn't. Nothing ships without tests, a review, and a license.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ catalog ============ -->
-  <section class="band" id="catalog">
-    <p class="rule"><span>02 / The catalog</span></p>
-    <h2 class="title">Everything we&#8217;ve hauled up.</h2>
-    <p class="sub">Thirteen tools across five languages, not a platform among them. Sort the haul by trade.</p>
-
-    <div class="filters" data-filters role="group" aria-label="Filter the catalog">
-      <button class="chip is-active" type="button" data-filter="all" aria-pressed="true" aria-controls="catalog-grid">All <b>13</b></button>
-      <button class="chip" type="button" data-filter="infra" aria-pressed="false" aria-controls="catalog-grid">Infrastructure <b>5</b></button>
-      <button class="chip" type="button" data-filter="music" aria-pressed="false" aria-controls="catalog-grid">Music &amp; lyrics <b>3</b></button>
-      <button class="chip" type="button" data-filter="editor" aria-pressed="false" aria-controls="catalog-grid">Editor tools <b>2</b></button>
-      <button class="chip" type="button" data-filter="toy" aria-pressed="false" aria-controls="catalog-grid">Web toys <b>2</b></button>
-      <button class="chip" type="button" data-filter="foundations" aria-pressed="false" aria-controls="catalog-grid">Foundations <b>1</b></button>
-    </div>
-
-    <ul class="grid" id="catalog-grid" data-grid>
-
-      <li class="card" data-cat="infra">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/xfleet" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-            <span>★ 2</span>
-          </span>
-          <h3 class="card__name">xfleet</h3>
-          <p class="card__tag">Fleet control for self-hosted VPN.</p>
-          <p class="card__blurb">An admin panel that sits in front of 3X-UI. Add a user once and they
-            appear on every server with a share link ready to send. Self-hosting a VPN for a few people
-            without it feeling like a job.</p>
-          <p class="card__stack">Bun · PostgreSQL · React · Xray / VLESS</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="infra">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/any_talker" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-            <span>★ 1</span>
-          </span>
-          <h3 class="card__name">any_talker</h3>
-          <p class="card__tag">An AI Telegram bot you can watch.</p>
-          <p class="card__blurb">A Telegram bot wired to OpenRouter, with tool-calling, per-user rate limits,
-            bring-your-own-key, and a full Prometheus + VictoriaMetrics stack so you can see every token
-            it spends.</p>
-          <p class="card__stack">grammY · Bun · KeyDB · OpenRouter</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="infra">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/jira-cli" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-          </span>
-          <h3 class="card__name">jira-cli</h3>
-          <p class="card__tag">Command-line Jira for AI agents and legacy on-prem installs.</p>
-          <p class="card__blurb">A terminal Jira client built for AI agents and old Jira Server instances
-            that predate modern API tokens. Scriptable from the command line so agents and shell pipelines
-            can read and write issues without a browser in the loop.</p>
-          <p class="card__stack">TypeScript · Jira · CLI</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="infra">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/jira" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-          </span>
-          <h3 class="card__name">jira</h3>
-          <p class="card__tag">Zero-dependency Jira REST client, no API token needed.</p>
-          <p class="card__blurb">A TypeScript REST client for Jira Server and Data Center that
-            authenticates via cookies instead of API tokens, so it works on old on-premise instances
-            that don't support modern auth. Zero runtime dependencies; import it and start calling
-            the API.</p>
-          <p class="card__stack">TypeScript · Jira Server · Zero-dependency</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="infra">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/co2ppm" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#9aa7b4"></i>C</span>
-            <span>★ 1</span>
-          </span>
-          <h3 class="card__name">co2ppm</h3>
-          <p class="card__tag">Breathe-easy metrics for an ESP32.</p>
-          <p class="card__blurb">Firmware that reads CO₂ and temperature off a ZyAura ZG-01 and serves
-            it as Prometheus metrics. Captive-portal WiFi setup, over-the-air updates with automatic
-            rollback, and a status LED you can read across the room.</p>
-          <p class="card__stack">ESP-IDF · Prometheus · OTA</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="toy">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/d10" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-            <span class="card__live"><i></i>Live</span>
-          </span>
-          <h3 class="card__name">d10</h3>
-          <p class="card__tag">Roll one ten-sided die, beautifully.</p>
-          <p class="card__blurb">A real pentagonal trapezohedron simulated as a rigid body on a
-            raw canvas. Grab it, fling it, watch it tumble and settle. No 3D engine and no physics
-            library. Renderer and physics are written from scratch, so the roll is provably fair.</p>
-          <p class="card__stack">Bun · Canvas · Zero-dependency physics</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="toy">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/calc" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-          </span>
-          <h3 class="card__name">calc</h3>
-          <p class="card__tag">A minimal calculator, with subscription plans.</p>
-          <p class="card__blurb">A static-site calculator deployed to GitHub Pages. It does arithmetic and, in true enterprise fashion, comes with subscription tiers. Minimal, zero-dependency, and quietly satirical about SaaS.</p>
-          <p class="card__stack">TypeScript · GitHub Pages</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="music">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/tslrx" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-            <span>★ 2</span>
-          </span>
-          <h3 class="card__name">tslrx</h3>
-          <p class="card__tag">Blazingly fast terminal lyrics. <span class="wink">/* garbage-collected */</span></p>
-          <p class="card__blurb">A Spotify lyrics viewer for your terminal, with synced scroll,
-            queue merge, and CJK romanization (pinyin, romaji, Korean) for when you want to sing along but
-            can't read the characters.</p>
-          <p class="card__stack">TypeScript · Spotify · Romanization</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="music">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/lrcgen" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#4fb6e8"></i>TypeScript</span>
-          </span>
-          <h3 class="card__name">lrcgen</h3>
-          <p class="card__tag">Make LRC files by tapping along.</p>
-          <p class="card__blurb">A terminal tool for timing lyrics: play a song, tap the spacebar on each
-            line, get timestamps. Fix what's off, save. A clean port/adapter design with swappable audio,
-            lyric, and publisher backends.</p>
-          <p class="card__stack">Bun · TUI · ffmpeg · LRCLIB</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="music">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/sptlrx-cc" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#7e8ff0"></i>Lua</span>
-            <span>★ 5</span>
-          </span>
-          <h3 class="card__name">sptlrx-cc</h3>
-          <p class="card__tag">Karaoke lyrics, inside Minecraft.</p>
-          <p class="card__blurb">Synced Spotify lyrics that scroll on a CC:Tweaked computer. It works out
-            what's playing, pulls the words from LRCLib, and lights up the current line in time with the
-            music. Looks great on a wall of monitors, too.</p>
-          <p class="card__stack">Lua · CC:Tweaked · Spotify</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="editor">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/ignore-and-exclude" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#e8c15a"></i>JavaScript</span>
-            <span>★ 2</span>
-          </span>
-          <h3 class="card__name">ignore&#8202;&amp;&#8202;exclude</h3>
-          <p class="card__tag">One click to ignore a file.</p>
-          <p class="card__blurb">A tiny VS Code extension: right-click to add a file to <code>.gitignore</code>
-            (shared) or <code>.git/info/exclude</code> (just you). Root-anchored, exact-match patterns with
-            metacharacters escaped, so it never catches the wrong file.</p>
-          <p class="card__stack">VS Code · TypeScript</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="editor">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/stamp" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#e8c15a"></i>JavaScript</span>
-          </span>
-          <h3 class="card__name">stamp</h3>
-          <p class="card__tag">A color per project window.</p>
-          <p class="card__blurb">Gives every project its own status-bar color, so you always know which
-            window is which. It picks a readable text color by WCAG contrast and re-derives the shade for
-            light or dark themes automatically.</p>
-          <p class="card__stack">VS Code · WCAG · Theming</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-      <li class="card" data-cat="foundations">
-        <a class="card__link" href="https://github.com/The-Fisher-Slopworks-Co/template" target="_blank" rel="noopener">
-          <span class="card__top">
-            <span class="card__lang"><i class="dot" style="--c:#6fbf8a"></i>Shell</span>
-          </span>
-          <h3 class="card__name">template</h3>
-          <p class="card__tag">Every project starts here.</p>
-          <p class="card__blurb">The repository each new tool is cut from: AGPL-3.0-or-later,
-            REUSE-compliant, with the Code of Conduct, security policy, and CI wired in from the first
-            commit. One script renames it and gets out of the way.</p>
-          <p class="card__stack">AGPL · REUSE · CI</p>
-          <span class="card__go">View repository ↗</span>
-        </a>
-      </li>
-
-    </ul>
-  </section>
-
-  <!-- ============ featured: d10 toy ============ -->
-  <section class="band" id="toy">
-    <p class="rule"><span>03 / From the bench</span></p>
-
-    <div class="toy">
-      <div class="toy__copy">
-        <h2 class="title">Throw a die that obeys real physics.</h2>
-        <p>Nothing is decided up front. The die starts in a random orientation and tumbles
-          across the floor like a real rigid body (proper inertia tensor, gravity, friction,
-          the works) until it settles on whatever face happens to land up. Renderer and
-          physics both written from scratch: no three.js, no physics engine, nothing pulled
-          off npm.</p>
-        <p class="toy__note">Grab it and fling it, or just mash <kbd>Space</kbd>. That's the real toy in the frame, not a screenshot.</p>
-        <div class="actions">
-          <a class="btn btn--go" href="https://d10.slopworks.org/" target="_blank" rel="noopener">Open it fullscreen ↗</a>
-          <a class="btn btn--flat" href="https://github.com/The-Fisher-Slopworks-Co/d10" target="_blank" rel="noopener">Read the source</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24">
+      <path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <div class="page">
+    <header>
+      <h1><svg viewBox="20 38 462 424" aria-hidden="true">
+        <g fill="#211833" transform="translate(-18 -12) scale(1.07)">
+          <path d="M153 190c34-77 176-89 210 9 23 64 1 124 59 141 48 14 35 58-19 57-43-1-61-18-85-7-16 7-21 26-67 32-46 6-84-5-95-26-12-22-81-1-90-33-9-33 42-38 57-70 14-30 10-58 30-103Z"/>
+          <path d="M97 299c-13 9-39-5-42-21-3-15 18-23 32-14 12 7 20 29 10 35Z"/>
+          <g transform="rotate(-9 272 215)" stroke="#211833" stroke-linejoin="round" stroke-width="18" fill="#ffdb39">
+            <path d="M128 210c-3-65 36-122 113-126 77-3 124 40 127 119"/>
+            <path d="M289 150q-5-56-31-75c-18-6-50 0-60 12q26 17 32 69" stroke-linecap="round"/>
+            <path d="M118 192q144 5 255-6 34-3 37 15c2 18-16 22-48 24q-114 9-243 7-23 0-22-21 1-19 21-19Z"/>
+          </g>
+          <g transform="translate(-6 10) rotate(10 282 292)">
+            <ellipse cx="243" cy="292" rx="39" ry="56" fill="#fffdf3"/>
+            <ellipse cx="331" cy="279" rx="36" ry="53" fill="#fffdf3"/>
+            <ellipse cx="258" cy="291" rx="17" ry="30"/>
+            <ellipse cx="345" cy="279" rx="16" ry="29"/>
+          </g>
+        </g>
+      </svg>Slopworks</h1>
+      <a class="github" href="https://github.com/slopworks-org">GitHub <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+    </header>
+    <main>
+      <a class="project overgit" href="https://github.com/slopworks-org/overgit">
+        <div class="copy">
+          <h2>overgit <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></h2>
+          <p>Track private files in a separate Git overlay.</p>
         </div>
-      </div>
-
-      <figure class="scope">
-        <figcaption class="scope__bar">
-          <span>d10.slopworks.org</span>
-          <b>Live embed</b>
-        </figcaption>
-        <div class="scope__glass">
-          <iframe data-iframe title="d10, roll a ten-sided die" loading="lazy"
-            referrerpolicy="no-referrer"
-            data-src="https://d10.slopworks.org/"></iframe>
-          <button class="scope__load" data-iframe-load type="button">
-            <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#fish" xlink:href="#fish" /></svg>
-            <span>Load the live d10</span>
-          </button>
+        <svg class="art" viewBox="0 0 220 220" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="var(--paper)">
+            <path d="M16 156l85-45 99 30-85 58z"/>
+            <path d="M19 141l78-46 105 27-85 57z"/>
+            <path d="M15 121l86-45 102 25-84 56z"/>
+            <path fill="currentColor" d="M55 117c0-6 11-9 12-24 0-27 18-44 51-41 27 3 33 20 35 41 2 11 13 10 13 18 0 8-18 6-27 12s-10 13-23 13c-15 0-21-12-33-7s-28 1-28-12Z"/>
+            <path d="M15 68l67-59 115 6-70 64Z"/>
+          </g>
+          <g transform="translate(2 -2) rotate(-8 100 109)">
+            <ellipse cx="85" cy="106" rx="11" ry="17" fill="var(--paper)"/>
+            <ellipse cx="111" cy="106" rx="11" ry="17" fill="var(--paper)"/>
+            <ellipse cx="81" cy="108" rx="5" ry="9"/>
+            <ellipse cx="107" cy="108" rx="5" ry="9"/>
+          </g>
+        </svg>
+      </a>
+      <a class="project vesper" href="https://github.com/slopworks-org/vesper-agent">
+        <div class="copy">
+          <h2>vesper-agent <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></h2>
+          <p>A Telegram bot that uses group chat history in its replies.</p>
         </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ============ the standard ============ -->
-  <section class="band" id="standard">
-    <p class="rule"><span>04 / The standard</span></p>
-    <h2 class="title">Free software, kept honest.</h2>
-    <p class="sub">One bar every repository clears before it ships. Machines check it, not vibes.</p>
-
-    <dl class="spec">
-      <div>
-        <dt>AGPL-3.0-or-later</dt>
-        <dd>Every project carries the GNU Affero GPL (the explicit <em>or-later</em> grant),
-          declared in the manifest, the README, and the license text itself. Use it, study it,
-          change it, share it.</dd>
-      </div>
-      <div>
-        <dt>REUSE-compliant</dt>
-        <dd>Every file declares its copyright and license. <code>reuse lint</code> runs in CI on
-          every push and pull request. A red check blocks the merge, so provenance never drifts.</dd>
-      </div>
-      <div>
-        <dt>Shared governance</dt>
-        <dd>Code of Conduct, security policy, and contribution guide live once in <code>.github</code>
-          and reach every repo automatically. New tools are cut from a single
-          <a href="https://github.com/The-Fisher-Slopworks-Co/template" target="_blank" rel="noopener">template</a>.</dd>
-      </div>
-    </dl>
-
-    <p class="spec-foot">
-      The whole standard is written down in
-      <a href="https://github.com/The-Fisher-Slopworks-Co/.github/blob/main/COMPLIANCE.md" target="_blank" rel="noopener">COMPLIANCE.md</a>.
-      Even this website follows it.
-      <a href="https://github.com/The-Fisher-Slopworks-Co/The-Fisher-Slopworks-Co.github.io" target="_blank" rel="noopener">It's free software too</a>.
-    </p>
-  </section>
-
-</main>
-
-<!-- ============ footer ============ -->
-<footer class="foot" id="contact">
-  <div class="foot__top">
-    <div class="foot__brand">
-      <span class="foot__seal"><svg><use href="#fish" xlink:href="#fish" /></svg></span>
-      <p class="foot__name">The Fisher Slopworks Co</p>
-      <p class="foot__tag">Small, focused tools and experiments. Built in the open, AGPL-3.0-or-later, and free for anyone to use or take apart.</p>
-    </div>
-
-    <nav class="foot__col" aria-label="Catalog">
-      <h3>The haul</h3>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/xfleet" target="_blank" rel="noopener">xfleet</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/any_talker" target="_blank" rel="noopener">any_talker</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/jira-cli" target="_blank" rel="noopener">jira-cli</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/d10" target="_blank" rel="noopener">d10</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/tslrx" target="_blank" rel="noopener">tslrx</a>
-    </nav>
-
-    <nav class="foot__col" aria-label="More projects">
-      <h3>More tools</h3>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/lrcgen" target="_blank" rel="noopener">lrcgen</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/sptlrx-cc" target="_blank" rel="noopener">sptlrx-cc</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/ignore-and-exclude" target="_blank" rel="noopener">ignore &amp; exclude</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/stamp" target="_blank" rel="noopener">stamp</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/template" target="_blank" rel="noopener">template</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/calc" target="_blank" rel="noopener">calc</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/jira" target="_blank" rel="noopener">jira</a>
-    </nav>
-
-    <nav class="foot__col" aria-label="The org">
-      <h3>The yard</h3>
-      <a href="https://github.com/The-Fisher-Slopworks-Co" target="_blank" rel="noopener">GitHub org ↗</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/.github" target="_blank" rel="noopener">Org defaults</a>
-      <a href="https://github.com/The-Fisher-Slopworks-Co/.github/blob/main/COMPLIANCE.md" target="_blank" rel="noopener">Compliance</a>
-      <a href="mailto:security@slopworks.org">security@slopworks.org</a>
-    </nav>
+        <svg class="art" viewBox="0 0 220 220" aria-hidden="true">
+          <g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="6">
+            <path fill="var(--paper)" d="M186 146q-1 21 8 38-17-2-39-22c-36 9-74-3-83-33-10-33 13-65 59-66 37-1 68 13 73 42 3 17-4 30-18 41Z"/>
+            <path d="m148 99 30 4m-36 13 26 4"/>
+            <path d="m158 48 10-19m6 31 18-11" fill="none"/>
+          </g>
+          <path d="M31 187c12-17 16-32 16-45C-5 121 4 56 70 38c42-12 79 4 87 36 11 44-26 74-70 78-14 18-36 30-56 35Z"/>
+          <g transform="rotate(-12 76 95)">
+            <ellipse cx="59" cy="93" rx="15" ry="24" fill="var(--paper)"/>
+            <ellipse cx="94" cy="93" rx="15" ry="24" fill="var(--paper)"/>
+            <ellipse cx="54" cy="95" rx="7" ry="13"/>
+            <ellipse cx="89" cy="95" rx="7" ry="13"/>
+          </g>
+        </svg>
+      </a>
+      <a class="project warren" href="https://github.com/slopworks-org/warren">
+        <div class="copy">
+          <h2>warren <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></h2>
+          <p>Link your devices with a <span>self-hosted</span> WireGuard mesh VPN.</p>
+        </div>
+        <svg class="art" viewBox="0 0 240 220" aria-hidden="true">
+          <path d="M74 170c74 51 142 25 144-4 3-37-58-20-47-65" fill="none" stroke="currentColor" stroke-width="6"/>
+          <g transform="translate(7 -6) rotate(-8 167 91)">
+            <ellipse cx="167" cy="91" rx="54" ry="17" fill="var(--paper)" stroke="currentColor" stroke-width="6"/>
+            <path d="M125 97c13-6 10-20 14-37 5-23 23-30 37-27 28 6 20 39 22 47 2 10 10 10 13 16c-23 17-63 17-86 1Z"/>
+            <ellipse cx="153" cy="71" rx="8" ry="14" fill="var(--paper)"/>
+            <ellipse cx="172" cy="71" rx="8" ry="14" fill="var(--paper)"/>
+            <ellipse cx="151" cy="74" rx="4" ry="7"/>
+            <ellipse cx="170" cy="74" rx="4" ry="7"/>
+          </g>
+          <g transform="translate(-3 10) rotate(5 76 157)">
+            <ellipse cx="76" cy="157" rx="68" ry="22" fill="var(--paper)" stroke="currentColor" stroke-width="6"/>
+            <path d="M19 166c6-11 13-7 14-36 1-27 14-48 42-49 32-2 43 23 43 51 0 24 11 23 14 35c-30 17-85 17-113-1Z"/>
+            <ellipse cx="72" cy="123" rx="11" ry="18" fill="var(--paper)"/>
+            <ellipse cx="98" cy="123" rx="11" ry="18" fill="var(--paper)"/>
+            <ellipse cx="76" cy="120" rx="5" ry="9"/>
+            <ellipse cx="102" cy="120" rx="5" ry="9"/>
+          </g>
+          <path d="m76 51-6-20m22 22 10-22m-44 33-15-10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6"/>
+        </svg>
+      </a>
+      <a class="project foyer" href="https://github.com/slopworks-org/foyer">
+        <div class="copy">
+          <h2>foyer <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></h2>
+          <p>An Android launcher with fuzzy app search.</p>
+        </div>
+        <svg class="art" viewBox="0 0 220 220" aria-hidden="true">
+          <g stroke="currentColor" stroke-linejoin="round" stroke-width="6">
+            <path d="M40 174V87a62 62 0 1 1 124 0v87Z" fill="var(--paper)"/>
+            <path d="M10 175h181" stroke-linecap="round"/>
+            <path d="M28 181c0-11 25-5 32-24 8-20 0-68 42-69 27 0 43 27 43 72 0 24-20 15-44 26-18 8-30 5-44 1-10-3-29 3-29-6Z"/>
+          </g>
+          <g transform="rotate(9 96 128)">
+            <ellipse cx="80" cy="129" rx="11" ry="18" fill="var(--paper)"/>
+            <ellipse cx="106" cy="129" rx="11" ry="18" fill="var(--paper)"/>
+            <ellipse cx="76" cy="130" rx="5" ry="10"/>
+            <ellipse cx="102" cy="130" rx="5" ry="10"/>
+          </g>
+          <g stroke="currentColor" stroke-width="6" stroke-linejoin="round">
+            <path d="m119 173 1-123c1-24 23-47 42-28 15 15 22 43 22 74v108Z" fill="#ffdb39"/>
+            <circle cx="163" cy="128" r="9" fill="var(--paper)"/>
+          </g>
+        </svg>
+      </a>
+    </main>
   </div>
-
-  <div class="foot__bottom">
-    <p>© 2026 The Fisher Slopworks Co · <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0-or-later</a></p>
-    <p class="foot__marks">
-      <span>REUSE-compliant</span>
-      <span>100% AI-written</span>
-    </p>
-  </div>
-</footer>
-
-<script src="assets/main.js" defer></script>
 </body>
 </html>

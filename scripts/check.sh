@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 The Fisher Slopworks Co
+# SPDX-FileCopyrightText: 2026 Slopworks
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
@@ -24,7 +24,6 @@ import html
 import pathlib
 import re
 import xml.etree.ElementTree as ET
-from collections import Counter
 
 for xml_path in ["sitemap.xml", *sorted(pathlib.Path("assets").glob("*.svg"))]:
     ET.parse(xml_path)
@@ -47,16 +46,6 @@ for ref in re.findall(r'(?:href|src|content)="(?:https://slopworks\.org/)?(asset
     if not pathlib.Path(ref).is_file():
         raise SystemExit(f"Missing local asset referenced in index.html: {ref}")
 
-cards = re.findall(r'<li class="card" data-cat="([^"]+)">', index_text)
-counts = Counter(cards)
-chips = re.findall(r'data-filter="([^"]+)"[^>]*>[^<]*<b>(\d+)</b>', index_text)
-if not chips:
-    raise SystemExit("No filter chips found in index.html")
-for filt, num in chips:
-    expected = len(cards) if filt == "all" else counts.get(filt, 0)
-    if int(num) != expected:
-        raise SystemExit(f"Filter chip '{filt}' shows {num}, expected {expected}")
-
 llms_raw = pathlib.Path("llms.txt").read_text(encoding="utf-8")
 tools_match = re.search(r"^## Tools\s*\n(.*?)(?:^## |\Z)", llms_raw, re.MULTILINE | re.DOTALL)
 if not tools_match:
@@ -65,8 +54,10 @@ llms_names = [
     " ".join(name.split()).lower()
     for name in re.findall(r"^- \[([^\]]+)\]\(", tools_match.group(1), re.MULTILINE)
 ]
-raw_names = re.findall(r'<h3 class="card__name">([^<]+)</h3>', index_text)
+raw_names = re.findall(r'<a class="project [^"]+"[^>]*>.*?<h2>\s*([^<]+?)\s*<', index_text, re.S)
 index_names = [" ".join(html.unescape(n).split()).lower() for n in raw_names]
+if not index_names:
+    raise SystemExit("No project cards found in index.html")
 missing_in_llms = sorted(set(index_names) - set(llms_names))
 extra_in_llms = sorted(set(llms_names) - set(index_names))
 if missing_in_llms:

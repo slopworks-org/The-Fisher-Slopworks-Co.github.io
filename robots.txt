@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 The Fisher Slopworks Co
+# SPDX-FileCopyrightText: 2026 Slopworks
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # robots.txt for slopworks.org. One static page, all of it crawlable.
