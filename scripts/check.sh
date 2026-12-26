@@ -42,7 +42,7 @@ if not index_text.lstrip().startswith("<!DOCTYPE html>"):
 if '<html lang="en">' not in index_text:
     raise SystemExit('index.html must declare <html lang="en">')
 
-for ref in re.findall(r'(?:href|src|content)="(?:https://slopworks\.org/)?(assets/[^"]+)"', index_text):
+for ref in re.findall(r'(?:href|src|content)="(?:https://slopworks\.org/)?(assets/[^"?#]+)', index_text):
     if not pathlib.Path(ref).is_file():
         raise SystemExit(f"Missing local asset referenced in index.html: {ref}")
 
