@@ -1,32 +1,21 @@
-# The Fisher Slopworks Co
+# Slopworks
 
-> A small free-software foundry. We make small, sharp tools and experiments,
-> all machine-written, shipped in the open under AGPL-3.0-or-later, and
-> REUSE-compliant. This site (slopworks.org) is a single static page that
-> catalogues the org's open-source tools.
+> Open-source tools built in the open under AGPL-3.0-or-later and REUSE-compliant.
+> This site (slopworks.org) is a single static page showcasing the active projects
+> in the Slopworks GitHub organization.
 
-Every project below lives in the GitHub organisation
-<https://github.com/The-Fisher-Slopworks-Co> and is free to use, study, or take
-apart. There is no API and no account, just source code.
+Every project below lives at <https://github.com/slopworks-org> and is free to
+use, study, modify, and self-host.
 
 ## Tools
 
-- [xfleet](https://github.com/The-Fisher-Slopworks-Co/xfleet): fleet control for self-hosted VPN.
-- [any_talker](https://github.com/The-Fisher-Slopworks-Co/any_talker): an AI Telegram bot you can watch think.
-- [jira-cli](https://github.com/The-Fisher-Slopworks-Co/jira-cli): command-line Jira for AI agents and legacy on-prem installs.
-- [jira](https://github.com/The-Fisher-Slopworks-Co/jira): zero-dependency Jira REST client for old Jira Server instances, no API token needed.
-- [co2ppm](https://github.com/The-Fisher-Slopworks-Co/co2ppm): breathe-easy air-quality metrics for an ESP32.
-- [d10](https://github.com/The-Fisher-Slopworks-Co/d10): roll one ten-sided die, with real physics. Also embedded on the homepage.
-- [calc](https://github.com/The-Fisher-Slopworks-Co/calc): a minimal calculator, with subscription plans.
-- [tslrx](https://github.com/The-Fisher-Slopworks-Co/tslrx): blazingly fast terminal lyrics.
-- [lrcgen](https://github.com/The-Fisher-Slopworks-Co/lrcgen): make LRC lyric files by tapping along.
-- [sptlrx-cc](https://github.com/The-Fisher-Slopworks-Co/sptlrx-cc): karaoke lyrics, rendered inside Minecraft.
-- [ignore & exclude](https://github.com/The-Fisher-Slopworks-Co/ignore-and-exclude): one click to ignore a file (editor extension).
-- [stamp](https://github.com/The-Fisher-Slopworks-Co/stamp): a distinct colour per project window (editor extension).
-- [template](https://github.com/The-Fisher-Slopworks-Co/template): the project template every repo starts from.
+- [overgit](https://github.com/slopworks-org/overgit): Track private files in a separate Git overlay.
+- [vesper-agent](https://github.com/slopworks-org/vesper-agent): A Telegram bot that uses group chat history in its replies.
+- [warren](https://github.com/slopworks-org/warren): Link your devices with a self-hosted WireGuard mesh VPN.
+- [foyer](https://github.com/slopworks-org/foyer): An Android launcher with fuzzy app search.
 
-## Standard
+## Links
 
-- [AGPL-3.0-or-later license](https://slopworks.org/LICENSE): every project, and this website, is AGPL and REUSE-compliant.
-- [Compliance notes](https://github.com/The-Fisher-Slopworks-Co/.github/blob/main/COMPLIANCE.md): how the org keeps its free-software standard.
-- [Website source](https://github.com/The-Fisher-Slopworks-Co/The-Fisher-Slopworks-Co.github.io): this page's repository.
+- [GitHub organization](https://github.com/slopworks-org): all public repositories and archive.
+- [Engineering standard](https://github.com/slopworks-org/.github/blob/main/STANDARD.md): organization-wide free-software standard.
+- [Website source](https://github.com/slopworks-org/The-Fisher-Slopworks-Co.github.io): this page's repository.

@@ -1,68 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- SPDX-FileCopyrightText: 2026 The Fisher Slopworks Co -->
+<!-- SPDX-FileCopyrightText: 2026 Slopworks -->
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
-<!--
-  Social card, cut from the same instrument panel as the page: flat ink, hairline
-  rules, one signal colour, monospace on every value. No gradient, no glow.
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Slopworks — Open-source projects: overgit, vesper-agent, warren and foyer.">
+  <rect width="1200" height="630" fill="#fffcf3"/>
 
-  Archivo and IBM Plex Mono lead each font stack so a machine that has them
-  renders the real thing; the Liberation / Noto / DejaVu fallbacks behind them
-  are what actually rasterises og.png here.
+  <!-- Project color blocks -->
+  <rect x="76" y="388" width="246" height="128" rx="30" fill="#ffdc53"/>
+  <rect x="342" y="388" width="246" height="128" rx="30" fill="#fdaece"/>
+  <rect x="608" y="388" width="246" height="128" rx="30" fill="#bca9ff"/>
+  <rect x="874" y="388" width="250" height="128" rx="30" fill="#91e4bf"/>
 
-  Nothing on this card counts anything. Repository and language totals belong on
-  the page, where catalog-sync refreshes them; a social card is cached by every
-  platform that scrapes it, so a number baked in here goes stale somewhere we
-  cannot reach to correct it.
--->
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-
-  <rect width="1200" height="630" fill="#071522"/>
-
-  <!-- ============ bar ============ -->
-  <circle cx="93" cy="43" r="21" fill="#0a1a2b" stroke="#21394d"/>
-  <g transform="translate(78,28) scale(0.30)" fill="none" stroke="#e7eef1"
-     stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M19,50 C31,31 55,29 71,48"/>
-    <path d="M19,50 C31,69 55,71 71,52"/>
-    <path d="M71,48 L89,37 L81,50 L89,63 L71,52"/>
-    <path d="M37,35.9 C33,44 33,56 37,64.1"/>
+  <g font-family="Bricolage,'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif" font-size="28" font-weight="700" fill="#211833">
+    <text x="104" y="444">overgit</text>
+    <text x="370" y="444">vesper-agent</text>
+    <text x="636" y="444">warren</text>
+    <text x="902" y="444">foyer</text>
   </g>
-  <text x="130" y="51" font-family="'IBM Plex Mono','Noto Sans Mono','DejaVu Sans Mono',monospace"
-        font-size="21" font-weight="500" letter-spacing="2.1" fill="#e7eef1">FISHER SLOPWORKS <tspan fill="#6f8698">CO.</tspan></text>
-  <path d="M0,86.5 H1200" stroke="#16293a"/>
-
-  <!-- ============ section marker, exactly as the page sets it ============ -->
-  <text x="72" y="196" font-family="'IBM Plex Mono','Noto Sans Mono','DejaVu Sans Mono',monospace"
-        font-size="17" font-weight="500" letter-spacing="3.4" fill="#6f8698">EST. 2026 / A FREE-SOFTWARE FOUNDRY</text>
-  <path d="M578,190.5 H860" stroke="#16293a"/>
-
-  <!-- ============ headline ============ -->
-  <g font-family="Archivo,'Liberation Sans','Noto Sans','DejaVu Sans',sans-serif"
-     font-size="74" font-weight="600" letter-spacing="-1.8" fill="#e7eef1">
-    <text x="72" y="308">Small, sharp tools.</text>
-    <text x="72" y="394">We let them <tspan fill="#46e5c4">swim.</tspan></text>
+  <g font-family="Gabarito,'Helvetica Neue',Arial,sans-serif" font-size="19" fill="#211833">
+    <text x="104" y="484">Git overlay CLI</text>
+    <text x="370" y="484">Telegram group bot</text>
+    <text x="636" y="484">WireGuard mesh VPN</text>
+    <text x="902" y="484">Android launcher</text>
   </g>
-  <text x="72" y="456" font-family="Archivo,'Liberation Sans','Noto Sans','DejaVu Sans',sans-serif"
-        font-size="26" fill="#92a6b5">Free software, written by machine, shipped in the open.</text>
 
-  <!-- ============ maker's mark ============ -->
-  <circle cx="1016" cy="320" r="112" fill="#0a1a2b" stroke="#21394d"/>
-  <g transform="translate(897.2,210) scale(2.2)" fill="none" stroke="#e7eef1"
-     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M19,50 C31,31 55,29 71,48"/>
-    <path d="M19,50 C31,69 55,71 71,52"/>
-    <path d="M71,48 L89,37 L81,50 L89,63 L71,52"/>
-    <path d="M37,35.9 C33,44 33,56 37,64.1"/>
-    <!-- the catch: a small fish held within -->
-    <g transform="translate(-4,4)" stroke-width="1.9">
-      <path d="M47,53 C51,48 58,48 62,52 C58,57 51,57 47,53 Z"/>
-      <path d="M62,52 L67,49 L65,52 L67,55 Z" fill="#e7eef1"/>
+  <!-- Hard Hat mascot -->
+  <g fill="#211833" transform="translate(54 64) scale(0.56)">
+    <path d="M153 190c34-77 176-89 210 9 23 64 1 124 59 141 48 14 35 58-19 57-43-1-61-18-85-7-16 7-21 26-67 32-46 6-84-5-95-26-12-22-81-1-90-33-9-33 42-38 57-70 14-30 10-58 30-103Z"/>
+    <path d="M97 299c-13 9-39-5-42-21-3-15 18-23 32-14 12 7 20 29 10 35Z"/>
+    <g transform="rotate(-9 272 215)" stroke="#211833" stroke-linejoin="round" stroke-width="18" fill="#ffdb39">
+      <path d="M128 210c-3-65 36-122 113-126 77-3 124 40 127 119"/>
+      <path d="M289 150q-5-56-31-75c-18-6-50 0-60 12q26 17 32 69" stroke-linecap="round"/>
+      <path d="M118 192q144 5 255-6 34-3 37 15c2 18-16 22-48 24q-114 9-243 7-23 0-22-21 1-19 21-19Z"/>
     </g>
-    <circle cx="30" cy="46.5" r="2.4" fill="#e7eef1" stroke="none"/>
+    <g transform="translate(-6 10) rotate(10 282 292)">
+      <ellipse cx="243" cy="292" rx="39" ry="56" fill="#fffdf3"/>
+      <ellipse cx="331" cy="279" rx="36" ry="53" fill="#fffdf3"/>
+      <ellipse cx="258" cy="291" rx="17" ry="30"/>
+      <ellipse cx="345" cy="279" rx="16" ry="29"/>
+    </g>
   </g>
 
-  <!-- ============ credit line ============ -->
-  <path d="M72,554.5 H1128" stroke="#16293a"/>
-  <text x="72" y="592" font-family="'IBM Plex Mono','Noto Sans Mono','DejaVu Sans Mono',monospace"
-        font-size="19" letter-spacing="1.5" fill="#6f8698">slopworks.org &#160;&#183;&#160; AGPL-3.0-or-later &#160;&#183;&#160; REUSE-compliant</text>
+  <!-- Wordmark & domain -->
+  <text x="348" y="236" font-family="Bagel,'Bagel Fat One','Arial Black',sans-serif" font-size="136" font-weight="400" fill="#211833">Slopworks</text>
+  <text x="354" y="294" font-family="Gabarito,'Helvetica Neue',Arial,sans-serif" font-size="30" fill="#211833">Open-source tools built in the open. AGPL-3.0-or-later.</text>
+
+  <text x="76" y="574" font-family="Gabarito,'Helvetica Neue',Arial,sans-serif" font-size="22" fill="#211833" opacity="0.72">slopworks.org</text>
+  <text x="1124" y="574" text-anchor="end" font-family="Gabarito,'Helvetica Neue',Arial,sans-serif" font-size="22" fill="#211833" opacity="0.72">github.com/slopworks-org</text>
 </svg>
